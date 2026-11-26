@@ -1,0 +1,113 @@
+CIVICCONNECT PROJECT GUIDE
+=========================
+
+OVERVIEW
+--------
+CivicConnect is a civic issue-reporting demo. Citizens can report infrastructure
+problems, attach evidence and a location, and track progress. Government reviewers
+can inspect and assign reports. Contractors can submit an after-repair photo and
+notes so the citizen can see the work update.
+
+FEATURES
+--------
+Citizen reporting
+- Choose a city, category, severity, and location, then describe the issue.
+- Upload a photo; the browser resizes it before saving it with the report.
+- Request browser location permission to attach GPS coordinates.
+- Earn 20 points for a report, 5 for GPS coordinates, and 5 for a photo.
+- Earn another 10 points when a report is resolved.
+
+City infrastructure map
+- Select Pune, Mumbai, Delhi, Bengaluru, Hyderabad, or Chennai.
+- View an OpenStreetMap map centered on the selected city.
+- An on-map overlay shows the sample percentage in good condition and the
+  percentage needing attention. The summary below the map shows sample counts.
+- The city selector is also available on the report form; a report keeps its
+  selected city.
+- The map data is illustrative demo data: 10 sample assets per city. It is not
+  an official or live municipal inspection feed.
+
+Illustrative condition data shown in the map overlay:
+  Pune       7 good (70%); 3 need attention (30%)
+  Mumbai     6 good (60%); 4 need attention (40%)
+  Delhi      5 good (50%); 5 need attention (50%)
+  Bengaluru  8 good (80%); 2 need attention (20%)
+  Hyderabad  7 good (70%); 3 need attention (30%)
+  Chennai    6 good (60%); 4 need attention (40%)
+
+Government review
+- View report photos, city, location, coordinates, status, and history.
+- Verify, assign, reject, or resolve reports.
+- Open the monthly citizen leaderboard and issue the Civic Champion reward to
+  the highest-scoring citizen or citizens. Ties share the reward, and the month
+  can only be awarded once.
+
+Contractor updates
+- View work assigned to the contractor account.
+- Accept work and mark it in progress.
+- A completion update requires an after-repair photo. The contractor can also
+  add completion notes.
+- The completion photo and notes appear in the citizen's report details and in
+  the contractor's completed-work list.
+
+WORKFLOW
+--------
+1. A citizen chooses a city and submits an issue with a description.
+2. The citizen can upload a photo and explicitly allow browser location access.
+3. Government reviews the report and verifies or rejects it.
+4. Government assigns verified work to a contractor.
+5. The contractor accepts the work, completes the repair, and uploads an
+   after-repair photo with an optional note.
+6. The citizen sees the contractor's update in the report details.
+7. Government resolves the report; the citizen earns resolution points.
+8. Citizens compare monthly points on the leaderboard. At month-end, government
+   can issue the monthly reward from the leaderboard page.
+
+MONTHLY LEADERBOARD AND REWARD
+------------------------------
+The leaderboard totals positive civic points earned during the current calendar
+month. Government issues one monthly award per month; citizens tied for the top
+score share it. Each award is recorded and shown on the leaderboard and the
+recipient's profile.
+
+This static demo has no server or scheduled job. A government user must click
+"Issue monthly reward" at month-end. Fully automatic end-of-month awards require
+a trusted backend scheduler and shared data store.
+
+UNIQUE SELLING POINTS
+---------------------
+- One traceable flow connects citizen evidence, government decisions, contractor
+  repair proof, and citizen updates.
+- Before-and-after photos make repair progress easier to verify.
+- Location-aware reports and a city-level condition snapshot give users a
+  geographic view of civic issues.
+- Monthly recognition rewards consistent community participation.
+
+IMPORTANT DATA AND PRIVACY NOTES
+--------------------------------
+- The app currently stores reports, photos, and awards in the browser's
+  localStorage. Data is shared between demo roles in the same browser profile,
+  not between different devices or users.
+- City condition percentages are sample values only. Replace them with verified
+  asset inventories and inspection results before presenting them as real city
+  statistics.
+- The map uses OpenStreetMap tiles and attribution. An internet connection is
+  needed to display the map.
+- Location access is requested by the browser after the user clicks the location
+  button. Geolocation normally requires HTTPS or localhost.
+- For a production deployment, use authenticated server storage, municipal data
+  integrations, access controls, and a scheduled reward process.
+
+GIT PUSH SCRIPT
+---------------
+Run gitpush.bat from the project folder when you are ready to publish. It checks
+for a Git repository and the local "main" branch. If this folder is not yet a
+Git repository, the script can initialize one. If "origin" is missing, it asks
+for the empty GitHub repository URL. It shows the changes, asks before staging
+and pushing, and asks for a commit message. Before pushing, it can open
+Git Credential Manager's browser sign-in so you can choose the GitHub account.
+For HTTPS remotes, entering your GitHub username also configures that account
+for this repository. SSH remotes use the SSH key configured on this computer.
+
+The script does not monitor file changes or push automatically. Run it manually
+after making changes so you can review exactly what will be committed and sent.

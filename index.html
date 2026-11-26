@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicConnect | Community Issue Reporting</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-illustration">
+      <div class="auth-hero-text">
+        <div class="hero-badge">CivicConnect</div>
+        <h1>Report. Track. Resolve. Reward.</h1>
+        <p>
+          Empowering citizens to report public infrastructure problems and helping authorities
+          track, assign, and resolve them transparently.
+        </p>
+
+        <div class="dashboard-brief">
+          <span class="brief-pill">Citizen Reporting</span>
+          <span class="brief-pill">Govt. Verification</span>
+          <span class="brief-pill">Contractor Tracking</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-content">
+      <div class="login-box">
+        <h2>Welcome back</h2>
+        <p>Sign in to your CivicConnect workspace.</p>
+
+        <div class="demo-toggle">
+          <button class="demo-role-btn active" type="button" data-role="Citizen">Citizen</button>
+          <button class="demo-role-btn" type="button" data-role="Government">Government</button>
+          <button class="demo-role-btn" type="button" data-role="Contractor">Contractor</button>
+        </div>
+
+        <div class="demo-card">
+          <strong>Citizen:</strong> citizen@demo.com / demo123<br />
+          <strong>Government:</strong> admin@demo.com / admin123<br />
+          <strong>Contractor:</strong> contractor@demo.com / contractor123
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="label" for="emailInput">Email</label>
+            <input id="emailInput" type="email" placeholder="Enter email" required />
+          </div>
+          <div class="form-group" style="margin-top: 16px;">
+            <label class="label" for="passwordInput">Password</label>
+            <input id="passwordInput" type="password" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="primary-btn" style="width: 100%; margin-top: 22px;">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="topbar-actions">
+          <div class="user-pill">
+            <div class="user-avatar" id="topUserAvatar">C</div>
+            <div>
+              <div id="topUserName" style="font-weight: 700;">Citizen</div>
+              <small id="topUserRole" style="color: var(--muted);">Demo User</small>
+            </div>
+          </div>
+          <button id="logoutBtn" class="logout-btn danger-btn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="landingPage" class="page">
+          <div class="hero">
+            <div class="hero-left">
+              <div class="hero-badge">CivicConnect</div>
+              <h1>Report. Track. Resolve. Reward.</h1>
+              <p>
+                Empowering citizens to report public infrastructure problems and helping authorities
+                track, assign, and resolve them transparently.
+              </p>
+
+              <div class="hero-actions">
+                <button class="primary-btn" type="button" id="startDemoBtn">Get Started</button>
+                <button class="secondary-btn" type="button" id="viewDemoRoleBtn">Demo Role</button>
+              </div>
+
+              <div class="hero-metrics">
+                <div class="metric-box">
+                  <span>Reports</span>
+                  <strong id="heroReportCount">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span>Resolved</span>
+                  <strong id="heroResolvedCount">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span>Citizens</span>
+                  <strong>3</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="workflow-box">
+                <h3>How CivicConnect Works</h3>
+                <div class="workflow-line">
+                  <span>Citizen</span>
+                  <span>↓</span>
+                  <span>Report</span>
+                  <span>↓</span>
+                  <span>Verify</span>
+                  <span>↓</span>
+                  <span>Assign</span>
+                  <span>↓</span>
+                  <span>Repair</span>
+                </div>
+              </div>
+              <div class="workflow-box">
+                <h3>Flow</h3>
+                <div class="workflow-line">
+                  <span>Verified</span>
+                  <span>↓</span>
+                  <span>Resolved</span>
+                  <span>↓</span>
+                  <span>Reward</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h3>Key Features</h3>
+          </div>
+
+          <div class="cards-grid">
+            <div class="feature-card">
+              <div class="feature-icon">🛠️</div>
+              <h4>Report Issues</h4>
+              <p>Raise civic issues with photo proof, location, severity, and description.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📍</div>
+              <h4>Track Complaints</h4>
+              <p>Monitor progress from submission to verification, assignment, repair, and resolution.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🏗️</div>
+              <h4>Contractor Accountability</h4>
+              <p>Assign work to contractors and monitor accountability with clear status updates.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🏅</div>
+              <h4>Citizen Rewards</h4>
+              <p>Earn civic points for valid and verified reports and redeem demo rewards.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-header">
+              <h3>How CivicConnect Works</h3>
+            </div>
+            <ol style="margin: 0; padding-left: 22px; line-height: 1.8; color: var(--muted);">
+              <li>Citizen reports a problem.</li>
+              <li>Location and evidence are captured.</li>
+              <li>Government verifies the report.</li>
+              <li>Responsible contractor is identified.</li>
+              <li>Warranty is checked.</li>
+              <li>Contractor receives the work.</li>
+              <li>Repair is completed.</li>
+              <li>Government verifies completion.</li>
+              <li>Citizen receives points.</li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <div class="section-header">
+              <h3>Future Scope</h3>
+            </div>
+            <div class="cards-grid" style="margin-top: 10px; margin-bottom: 0;">
+              <div class="mini-card">AI-based damage detection</div>
+              <div class="mini-card">Duplicate report detection</div>
+              <div class="mini-card">Automatic severity classification</div>
+              <div class="mini-card">Predictive maintenance</div>
+              <div class="mini-card">Smart issue prioritization</div>
+              <div class="mini-card">Real government integration</div>
+              <div class="mini-card">Mobile application</div>
+              <div class="mini-card">Advanced analytics</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="dashboardPage" class="page">
+          <div id="dashboardContent"></div>
+        </section>
+
+        <section id="cityMapPage" class="page">
+          <div class="section-header">
+            <h3>City Infrastructure Map</h3>
+          </div>
+          <div class="panel">
+            <div class="city-map-toolbar">
+              <div>
+                <h3>Explore a city</h3>
+                <p class="field-hint">Choose a city to view its map and an illustrative infrastructure-condition snapshot.</p>
+              </div>
+              <div class="form-group city-select-group">
+                <label class="label" for="cityMapSelect">City</label>
+                <select id="cityMapSelect"></select>
+              </div>
+            </div>
+            <div class="city-map-wrap">
+              <iframe
+                id="cityMapFrame"
+                title="Selected city map"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                allowfullscreen
+              ></iframe>
+              <div class="city-map-overlay" id="cityMapOverlay" aria-live="polite"></div>
+            </div>
+            <div class="map-attribution">
+              Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
+              · <a id="cityMapOpenLink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Open this city map</a>
+            </div>
+            <div id="cityMapSummary"></div>
+            <p class="map-data-disclaimer">Demo data only: condition percentages are illustrative sample values, not verified municipal inspection results. Replace them with official city asset data before public use.</p>
+          </div>
+        </section>
+
+        <section id="reportPage" class="page">
+          <div class="section-header">
+            <h3>Report a New Issue</h3>
+          </div>
+          <div class="panel">
+            <form id="issueForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="label" for="issueCity">City</label>
+                  <select id="issueCity"></select>
+                </div>
+
+                <div class="form-group">
+                  <label class="label" for="issueCategory">Issue Category</label>
+                  <select id="issueCategory">
+                    <option value="Pothole">Pothole</option>
+                    <option value="Road Damage">Road Damage</option>
+                    <option value="Streetlight">Streetlight</option>
+                    <option value="Drainage">Drainage</option>
+                    <option value="Public Park">Public Park</option>
+                    <option value="Public Bench">Public Bench</option>
+                    <option value="Garbage/Sanitation">Garbage/Sanitation</option>
+                    <option value="Footpath">Footpath</option>
+                    <option value="Public Toilet">Public Toilet</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="label" for="issueSeverity">Severity</label>
+                  <select id="issueSeverity">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </div>
+
+                <div class="form-group full-width">
+                  <label class="label" for="issueDescription">Description</label>
+                  <textarea id="issueDescription" placeholder="Large pothole near the main road causing difficulty for vehicles."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                  <label class="label" for="issuePhoto">Photo evidence</label>
+                  <div class="image-upload-box" id="photoUploadBox">
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                      <div style="font-size: 2rem; margin-bottom: 8px;" aria-hidden="true">📷</div>
+                      <strong>Choose a photo or take one now</strong>
+                      <small>JPG, PNG, or another image format · up to 12 MB</small>
+                    </div>
+                    <img id="photoPreview" alt="Issue preview" class="hidden" />
+                    <input id="issuePhoto" class="upload-input" type="file" accept="image/*" capture="environment" aria-label="Upload a photo of the issue" />
+                  </div>
+                  <p class="field-hint">Your photo is resized for storage and shared with the government reviewer and the assigned contractor.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="label">Location</label>
+                  <div class="location-row">
+                    <button type="button" class="secondary-btn" id="useLocationBtn">Use My Current Location</button>
+                  </div>
+                  <p class="field-hint" id="locationPermissionHint">Your browser will ask before sharing your location. Coordinates are saved with this report and can be opened in Google Maps; you can also enter them manually.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="label" for="issueLocation">Location Name</label>
+                  <input id="issueLocation" type="text" placeholder="Shivaji Nagar" />
+                </div>
+
+                <div class="form-group">
+                  <label class="label" for="latitudeInput">Latitude</label>
+                  <input id="latitudeInput" type="number" step="0.0001" placeholder="18.5204" />
+                </div>
+
+                <div class="form-group">
+                  <label class="label" for="longitudeInput">Longitude</label>
+                  <input id="longitudeInput" type="number" step="0.0001" placeholder="73.8567" />
+                </div>
+
+                <div class="form-group full-width">
+                  <button type="submit" class="primary-btn">Submit Report</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="reportsPage" class="page">
+          <div class="section-header">
+            <h3>My Reports</h3>
+          </div>
+          <div id="myReportsContent"></div>
+        </section>
+
+        <section id="rewardsPage" class="page">
+          <div class="section-header">
+            <h3>Rewards</h3>
+          </div>
+          <div class="panel">
+            <div class="points-box">
+              <div class="points-score" id="rewardPointsDisplay">0</div>
+              <div class="rank-badge" id="rewardRankDisplay">Bronze</div>
+            </div>
+          </div>
+          <div id="rewardsGrid" class="reward-grid"></div>
+        </section>
+
+        <section id="leaderboardPage" class="page">
+          <div class="section-header">
+            <h3>Monthly Citizen Leaderboard</h3>
+          </div>
+          <div id="leaderboardContent"></div>
+        </section>
+
+        <section id="profilePage" class="page">
+          <div class="section-header">
+            <h3>Profile</h3>
+          </div>
+          <div class="panel" id="profileContent"></div>
+        </section>
+
+        <section id="governmentDashboardPage" class="page">
+          <div id="governmentDashboardContent"></div>
+        </section>
+
+        <section id="allReportsPage" class="page">
+          <div class="section-header">
+            <h3>All Reports</h3>
+          </div>
+          <div class="panel">
+            <div class="filters">
+              <div class="search-box">
+                <span class="icon">⌕</span>
+                <input id="reportSearchInput" type="text" placeholder="Search complaint, location, description" />
+              </div>
+              <select id="filterCategory">
+                <option value="">All Categories</option>
+                <option value="Pothole">Pothole</option>
+                <option value="Road Damage">Road Damage</option>
+                <option value="Streetlight">Streetlight</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Public Park">Public Park</option>
+                <option value="Garbage/Sanitation">Garbage/Sanitation</option>
+                <option value="Other">Other</option>
+              </select>
+              <select id="filterSeverity">
+                <option value="">All Severity</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+              <select id="filterStatus">
+                <option value="">All Status</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Verified">Verified</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <select id="filterContractor">
+                <option value="">All Contractors</option>
+              </select>
+            </div>
+            <div id="allReportsTable"></div>
+          </div>
+        </section>
+
+        <section id="infrastructurePage" class="page">
+          <div class="section-header">
+            <h3>Infrastructure Records</h3>
+          </div>
+          <div id="infrastructureList"></div>
+        </section>
+
+        <section id="contractorsPage" class="page">
+          <div class="section-header">
+            <h3>Contractor Accountability</h3>
+          </div>
+          <div id="contractorsList"></div>
+        </section>
+
+        <section id="warrantyPage" class="page">
+          <div class="section-header">
+            <h3>Warranty</h3>
+          </div>
+          <div id="warrantyList"></div>
+        </section>
+
+        <section id="analyticsPage" class="page">
+          <div class="section-header">
+            <h3>Analytics</h3>
+          </div>
+          <div id="analyticsContent"></div>
+        </section>
+
+        <section id="contractorDashboardPage" class="page">
+          <div id="contractorDashboardContent"></div>
+        </section>
+
+        <section id="assignedWorkPage" class="page">
+          <div class="section-header">
+            <h3>Assigned Work</h3>
+          </div>
+          <div id="assignedWorkList"></div>
+        </section>
+
+        <section id="completedWorkPage" class="page">
+          <div class="section-header">
+            <h3>Completed Work</h3>
+          </div>
+          <div id="completedWorkList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="reportModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Report Details</h3>
+        <button class="close-btn" type="button" data-close-modal="reportModal">×</button>
+      </div>
+      <div class="modal-body" id="reportModalBody"></div>
+    </div>
+  </div>
+
+  <div id="assignModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Assign Contractor</h3>
+        <button class="close-btn" type="button" data-close-modal="assignModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="label" for="assignContractorSelect">Select Contractor</label>
+          <select id="assignContractorSelect"></select>
+        </div>
+        <div style="margin-top: 18px; display: flex; justify-content: flex-end; gap: 12px;">
+          <button class="secondary-btn" type="button" data-close-modal="assignModal">Cancel</button>
+          <button class="primary-btn" type="button" id="confirmAssignBtn">Assign Contractor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="completionModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Mark Work Completed</h3>
+        <button class="close-btn" type="button" data-close-modal="completionModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="label" for="completionNotes">Completion Notes</label>
+          <textarea id="completionNotes" placeholder="Repair completed, new LED panels installed." required></textarea>
+        </div>
+        <div class="form-group" style="margin-top: 16px;">
+          <label class="label" for="completionPhoto">After-repair photo <span aria-hidden="true">*</span></label>
+          <input id="completionPhoto" type="file" accept="image/*" required aria-describedby="completionPhotoHint" />
+          <p class="field-hint" id="completionPhotoHint">Required: show the completed repair. The citizen and government reviewer will see this update.</p>
+        </div>
+        <div id="completionPhotoPreviewBox" style="margin-top: 14px; display: none;">
+          <img id="completionPhotoPreview" style="width: 100%; max-height: 220px; object-fit: cover; border-radius: 16px;" alt="Completion evidence" />
+        </div>
+        <div style="margin-top: 18px; display: flex; justify-content: flex-end; gap: 12px;">
+          <button class="secondary-btn" type="button" data-close-modal="completionModal">Cancel</button>
+          <button class="primary-btn" type="button" id="confirmCompleteBtn">Complete Work</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'civicconnect_demo_state_v1';
+
+    const state = loadState();
+    const currentYear = new Date().getFullYear();
+    const currentMonth = new Date().getMonth();
+
+    let selectedRole = 'Citizen';
+    let currentPage = 'landingPage';
+    let currentReportIdForAssignment = null;
+    let currentReportIdForCompletion = null;
+    let selectedCity = 'Pune';
+
+    const roleList = {
+      Citizen: [
+        { id: 'dashboardPage', label: 'Dashboard', icon: '📊' },
+        { id: 'cityMapPage', label: 'City Map', icon: '🗺️' },
+        { id: 'reportPage', label: 'Report Issue', icon: '📝' },
+        { id: 'reportsPage', label: 'My Reports', icon: '📁' },
+        { id: 'rewardsPage', label: 'Rewards', icon: '🏅' },
+        { id: 'leaderboardPage', label: 'Leaderboard', icon: '🏆' },
+        { id: 'profilePage', label: 'Profile', icon: '👤' },
+        { id: 'landingPage', label: 'Logout', icon: '🚪' }
+      ],
+      Government: [
+        { id: 'dashboardPage', label: 'Dashboard', icon: '📊' },
+        { id: 'cityMapPage', label: 'City Map', icon: '🗺️' },
+        { id: 'allReportsPage', label: 'All Reports', icon: '📋' },
+        { id: 'infrastructurePage', label: 'Infrastructure', icon: '🏛️' },
+        { id: 'contractorsPage', label: 'Contractors', icon: '👷' },
+        { id: 'warrantyPage', label: 'Warranty', icon: '🛡️' },
+        { id: 'analyticsPage', label: 'Analytics', icon: '📈' },
+        { id: 'leaderboardPage', label: 'Citizen Leaderboard', icon: '🏆' },
+        { id: 'landingPage', label: 'Logout', icon: '🚪' }
+      ],
+      Contractor: [
+        { id: 'dashboardPage', label: 'Dashboard', icon: '📊' },
+        { id: 'assignedWorkPage', label: 'Assigned Work', icon: '🧰' },
+        { id: 'completedWorkPage', label: 'Completed Work', icon: '✅' },
+        { id: 'profilePage', label: 'Profile', icon: '👤' },
+        { id: 'landingPage', label: 'Logout', icon: '🚪' }
+      ]
+    };
+
+    const CITY_HEALTH_DATA = {
+      Pune: { center: [18.5204, 73.8567], bounds: [73.79, 18.47, 73.93, 18.57], good: 7, needsAttention: 3 },
+      Mumbai: { center: [19.076, 72.8777], bounds: [72.81, 19.02, 72.95, 19.13], good: 6, needsAttention: 4 },
+      Delhi: { center: [28.6139, 77.209], bounds: [77.1, 28.53, 77.31, 28.72], good: 5, needsAttention: 5 },
+      Bengaluru: { center: [12.9716, 77.5946], bounds: [77.49, 12.9, 77.7, 13.07], good: 8, needsAttention: 2 },
+      Hyderabad: { center: [17.385, 78.4867], bounds: [78.39, 17.31, 78.58, 17.48], good: 7, needsAttention: 3 },
+      Chennai: { center: [13.0827, 80.2707], bounds: [80.18, 13.01, 80.37, 13.17], good: 6, needsAttention: 4 }
+    };
+
+    function createDefaultState() {
+      const users = [
+        {
+          email: 'citizen@demo.com',
+          password: 'demo123',
+          name: 'Ananya Sharma',
+          role: 'Citizen',
+          city: 'Pune',
+          points: 185,
+          pointsHistory: [
+            { reason: 'Valid report', amount: 20, date: '2026-09-10' },
+            { reason: 'Accurate location', amount: 5, date: '2026-09-11' },
+            { reason: 'Useful photo', amount: 5, date: '2026-09-11' },
+            { reason: 'Verified report', amount: 20, date: '2026-09-15' },
+            { reason: 'Issue resolved', amount: 10, date: '2026-09-18' }
+          ],
+          redeemedRewards: ['Certificate']
+        },
+        {
+          email: 'admin@demo.com',
+          password: 'admin123',
+          name: 'Rakesh Nair',
+          role: 'Government',
+          city: 'Pune Municipal Corporation',
+          points: 0,
+          pointsHistory: [],
+          redeemedRewards: []
+        },
+        {
+          email: 'contractor@demo.com',
+          password: 'contractor123',
+          name: 'Harsh Verma',
+          role: 'Contractor',
+          company: 'ABC Electricals',
+          city: 'Pune',
+          points: 0,
+          pointsHistory: [],
+          redeemedRewards: []
+        }
+      ];
+
+      const contractors = [
+        { name: 'ABC Electricals', totalProjects: 48, activeProjects: 12, openIssues: 7, warrantyCases: 5, overdue: 2, completed: 33 },
+        { name: 'Pune RoadWorks Pvt Ltd', totalProjects: 36, activeProjects: 10, openIssues: 5, warrantyCases: 3, overdue: 1, completed: 27 },
+        { name: 'Urban Infrastructure Services', totalProjects: 41, activeProjects: 14, openIssues: 9, warrantyCases: 4, overdue: 3, completed: 31 }
+      ];
+
+      const infrastructure = [
+        { id: 'SL-102', type: 'Streetlight', location: 'Baner Road', contractor: 'ABC Electricals', installationDate: '2026-06-10', projectCost: 420000, warrantyYears: 2 },
+        { id: 'PH-101', type: 'Pothole', location: 'Shivaji Nagar', contractor: 'Pune RoadWorks Pvt Ltd', installationDate: '2025-12-10', projectCost: 180000, warrantyYears: 1 },
+        { id: 'RD-145', type: 'Road Damage', location: 'Kothrud Market', contractor: 'Pune RoadWorks Pvt Ltd', installationDate: '2025-08-15', projectCost: 650000, warrantyYears: 2 },
+        { id: 'DR-201', type: 'Drainage', location: 'Aundh', contractor: 'Urban Infrastructure Services', installationDate: '2026-01-18', projectCost: 540000, warrantyYears: 3 },
+        { id: 'PB-310', type: 'Public Bench', location: 'Sarasbaug Park', contractor: 'Urban Infrastructure Services', installationDate: '2024-11-05', projectCost: 78000, warrantyYears: 1 },
+        { id: 'GB-411', type: 'Garbage/Sanitation', location: 'Viman Nagar', contractor: 'ABC Electricals', installationDate: '2026-03-20', projectCost: 280000, warrantyYears: 2 },
+        { id: 'FT-501', type: 'Footpath', location: 'Camp', contractor: 'Pune RoadWorks Pvt Ltd', installationDate: '2025-07-04', projectCost: 300000, warrantyYears: 2 },
+        { id: 'PT-608', type: 'Public Toilet', location: 'Swargate', contractor: 'Urban Infrastructure Services', installationDate: '2026-02-12', projectCost: 560000, warrantyYears: 3 },
+        { id: 'PK-712', type: 'Public Park', location: 'Yerawada', contractor: 'Pune RoadWorks Pvt Ltd', installationDate: '2025-10-09', projectCost: 950000, warrantyYears: 2 },
+        { id: 'OT-821', type: 'Other', location: 'Kharadi', contractor: 'ABC Electricals', installationDate: '2026-05-06', projectCost: 290000, warrantyYears: 2 }
+      ];
+
+      const rewards = [
+        { id: 'reward-1', name: 'Civic Contributor Certificate', requiredPoints: 100, description: 'Demo rewards are illustrative only.' },
+        { id: 'reward-2', name: 'Community Champion Badge', requiredPoints: 250, description: 'Demo rewards are illustrative only.' },
+        { id: 'reward-3', name: 'Digital Appreciation Certificate', requiredPoints: 500, description: 'Demo rewards are illustrative only.' },
+        { id: 'reward-4', name: 'Civic Volunteer Recognition', requiredPoints: 1000, description: 'Demo rewards are illustrative only.' },
+        { id: 'reward-5', name: 'Public Service Honor', requiredPoints: 1500, description: 'Demo rewards are illustrative only.' }
+      ];
+
+      const reports = [
+        { id: 'CC-1001', category: 'Pothole', description: 'Large pothole near Shivaji Nagar causing difficulty for vehicles.', severity: 'High', status: 'In Progress', contractor: 'Pune RoadWorks Pvt Ltd', location: 'Shivaji Nagar', lat: 18.5204, lng: 73.8567, photo: '', createdAt: '2026-09-14T09:20:00', updatedAt: '2026-10-05T08:15:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PH-101', notes: 'Repair crew is on site.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1002', category: 'Streetlight', description: 'Streetlight near Baner Road has been flickering for the last week.', severity: 'Medium', status: 'Resolved', contractor: 'ABC Electricals', location: 'Baner Road', lat: 18.5201, lng: 73.8520, photo: '', createdAt: '2026-08-10T11:00:00', updatedAt: '2026-09-18T10:00:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'SL-102', notes: 'Light replaced with new LED fittings.', completionPhoto: '', completionNotes: 'Replacement completed carefully.' },
+        { id: 'CC-1003', category: 'Drainage', description: 'Blocked drainage line near Aundh causing water accumulation.', severity: 'Critical', status: 'Verified', contractor: 'Urban Infrastructure Services', location: 'Aundh', lat: 18.5599, lng: 73.8045, photo: '', createdAt: '2026-09-12T14:20:00', updatedAt: '2026-09-18T16:10:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'DR-201', notes: 'Verification approved by civic office.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1004', category: 'Road Damage', description: 'Road surface damaged near Kothrud market and causing minor accidents.', severity: 'High', status: 'Assigned', contractor: 'Pune RoadWorks Pvt Ltd', location: 'Kothrud Market', lat: 18.5092, lng: 73.8164, photo: '', createdAt: '2026-09-19T13:20:00', updatedAt: '2026-10-04T07:40:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'EXPIRED', infrastructureId: 'RD-145', notes: 'Assigned for resurfacing work.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1005', category: 'Garbage/Sanitation', description: 'Garbage overflow visible at the bus stop area.', severity: 'Medium', status: 'Submitted', contractor: '', location: 'Viman Nagar', lat: 18.5675, lng: 73.9199, photo: '', createdAt: '2026-10-01T08:30:00', updatedAt: '2026-10-01T08:30:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'GB-411', notes: 'Waiting for verification.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1006', category: 'Public Park', description: 'Broken swing in the local park.', severity: 'Medium', status: 'Completed', contractor: 'Pune RoadWorks Pvt Ltd', location: 'Yerawada', lat: 18.5862, lng: 73.9078, photo: '', createdAt: '2026-08-22T08:50:00', updatedAt: '2026-09-27T15:00:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PK-712', notes: 'Repair completed and awaiting final verification.', completionPhoto: '', completionNotes: 'Swing assembly replaced.' },
+        { id: 'CC-1007', category: 'Footpath', description: 'Footpath section is broken and unsafe for pedestrians.', severity: 'High', status: 'Verified', contractor: 'Urban Infrastructure Services', location: 'Camp', lat: 18.5265, lng: 73.8549, photo: '', createdAt: '2026-09-21T17:30:00', updatedAt: '2026-09-26T09:40:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'FT-501', notes: 'Verified and sent for contractor scheduling.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1008', category: 'Public Toilet', description: 'Public toilet at Swargate is not functioning.', severity: 'Critical', status: 'Rejected', contractor: '', location: 'Swargate', lat: 18.4959, lng: 73.8635, photo: '', createdAt: '2026-09-11T12:30:00', updatedAt: '2026-09-16T10:20:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PT-608', notes: 'Rejected due to duplicate report and incomplete evidence.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1009', category: 'Public Bench', description: 'Bench in Sarasbaug park is damaged and unstable.', severity: 'Low', status: 'Assigned', contractor: 'Urban Infrastructure Services', location: 'Sarasbaug Park', lat: 18.5124, lng: 73.8512, photo: '', createdAt: '2026-10-02T10:10:00', updatedAt: '2026-10-03T14:20:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PB-310', notes: 'Assigned for replacement of damaged bench.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1010', category: 'Road Damage', description: 'Pavement has developed a crack in front of a school.', severity: 'Critical', status: 'In Progress', contractor: 'ABC Electricals', location: 'Kharadi', lat: 18.5505, lng: 73.9200, photo: '', createdAt: '2026-09-04T07:20:00', updatedAt: '2026-10-04T12:40:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'OT-821', notes: 'Temporary repair is in progress.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1011', category: 'Streetlight', description: 'Streetlight pole is leaning dangerously in the lane.', severity: 'High', status: 'Submitted', contractor: '', location: 'Baner Road', lat: 18.5321, lng: 73.8023, photo: '', createdAt: '2026-10-05T09:50:00', updatedAt: '2026-10-05T09:50:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'SL-102', notes: 'New issue pending review.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1012', category: 'Drainage', description: 'Drain cover missing near the residential colony.', severity: 'Medium', status: 'Verified', contractor: 'Urban Infrastructure Services', location: 'Aundh', lat: 18.5539, lng: 73.8101, photo: '', createdAt: '2026-09-26T12:10:00', updatedAt: '2026-10-01T09:00:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'DR-201', notes: 'Inspection complete and requiring repair.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1013', category: 'Public Park', description: 'Broken waste bins placed near the garden area.', severity: 'Low', status: 'Resolved', contractor: 'Pune RoadWorks Pvt Ltd', location: 'Yerawada', lat: 18.5878, lng: 73.9002, photo: '', createdAt: '2026-07-30T11:40:00', updatedAt: '2026-08-09T08:20:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PK-712', notes: 'Issue resolved and verified.', completionPhoto: '', completionNotes: 'Waste bin replaced.' },
+        { id: 'CC-1014', category: 'Pothole', description: 'Pothole in front of bus stop causing inconvenience.', severity: 'Medium', status: 'Assigned', contractor: 'Pune RoadWorks Pvt Ltd', location: 'Shivaji Nagar', lat: 18.5191, lng: 73.8537, photo: '', createdAt: '2026-10-02T12:30:00', updatedAt: '2026-10-03T10:30:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PH-101', notes: 'Work scheduled for next shift.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1015', category: 'Garbage/Sanitation', description: 'Overflowing public dustbin near the market.', severity: 'High', status: 'Completed', contractor: 'ABC Electricals', location: 'Viman Nagar', lat: 18.5682, lng: 73.9154, photo: '', createdAt: '2026-08-19T13:00:00', updatedAt: '2026-09-12T09:55:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'GB-411', notes: 'Waste bin replaced and cleaned.', completionPhoto: '', completionNotes: 'Cleanup and replacement completed.' },
+        { id: 'CC-1016', category: 'Public Toilet', description: 'Water tap is leaking in the public toilet.', severity: 'Low', status: 'Submitted', contractor: '', location: 'Swargate', lat: 18.4952, lng: 73.8647, photo: '', createdAt: '2026-10-04T15:45:00', updatedAt: '2026-10-04T15:45:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PT-608', notes: 'Waiting for civic review.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1017', category: 'Streetlight', description: 'Streetlight not working in the walkway behind the station.', severity: 'High', status: 'In Progress', contractor: 'ABC Electricals', location: 'Baner Road', lat: 18.5317, lng: 73.8031, photo: '', createdAt: '2026-09-08T16:40:00', updatedAt: '2026-10-04T18:20:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'SL-102', notes: 'Electrical technician inspecting fixture.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1018', category: 'Road Damage', description: 'Cracked median area near road crossing.', severity: 'Medium', status: 'Rejected', contractor: '', location: 'Camp', lat: 18.5236, lng: 73.8518, photo: '', createdAt: '2026-07-04T08:55:00', updatedAt: '2026-07-07T11:50:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'RD-145', notes: 'Not considered as valid civic damage.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1019', category: 'Public Bench', description: 'Bench is rusted and has a broken support.', severity: 'Medium', status: 'Verified', contractor: 'Urban Infrastructure Services', location: 'Sarasbaug Park', lat: 18.5120, lng: 73.8501, photo: '', createdAt: '2026-09-20T10:00:00', updatedAt: '2026-09-28T09:15:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'ACTIVE', infrastructureId: 'PB-310', notes: 'Verified and contractor assigned after inspection.', completionPhoto: '', completionNotes: '' },
+        { id: 'CC-1020', category: 'Footpath', description: 'Uneven footpath blocks safe walking near school gate.', severity: 'High', status: 'Resolved', contractor: 'Pune RoadWorks Pvt Ltd', location: 'Camp', lat: 18.5263, lng: 73.8563, photo: '', createdAt: '2026-08-11T15:10:00', updatedAt: '2026-09-02T10:00:00', citizenEmail: 'citizen@demo.com', warrantyStatus: 'EXPIRED', infrastructureId: 'FT-501', notes: 'Repair completed and verified by government team.', completionPhoto: '', completionNotes: 'Concrete patch and leveling completed.' }
+      ];
+
+      return { users, contractors, infrastructure, rewards, reports, monthlyAwards: [], currentUser: null };
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.reports) && Array.isArray(saved.users)) {
+          saved.monthlyAwards = Array.isArray(saved.monthlyAwards) ? saved.monthlyAwards : [];
+          return saved;
+        }
+      } catch (error) {
+        console.warn('State not found, creating default demo data.');
+      }
+
+      const defaultState = createDefaultState();
+      saveState(defaultState);
+      return defaultState;
+    }
+
+    function saveState(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function saveReports() {
+      saveState(state);
+    }
+
+    function loadReports() {
+      return state.reports || [];
+    }
+
+    function saveUsers() {
+      saveState(state);
+    }
+
+    function loadUsers() {
+      return state.users || [];
+    }
+
+    function savePoints() {
+      saveState(state);
+    }
+
+    function loadPoints() {
+      return (state.users || []).reduce((acc, user) => {
+        acc[user.email] = user.points || 0;
+        return acc;
+      }, {});
+    }
+
+    function saveRewards() {
+      saveState(state);
+    }
+
+    function loadRewards() {
+      return state.rewards || [];
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUser) return null;
+      return (state.users || []).find((user) => user.email === state.currentUser) || null;
+    }
+
+    function getUserByEmail(email) {
+      return (state.users || []).find((user) => user.email === email) || null;
+    }
+
+    function getCurrentContractorName() {
+      const user = getCurrentUser();
+      return user && user.company ? user.company : 'ABC Electricals';
+    }
+
+    function renderCityMap() {
+      const city = CITY_HEALTH_DATA[selectedCity];
+      if (!city) return;
+
+      const total = city.good + city.needsAttention;
+      const goodPercent = Math.round((city.good / total) * 100);
+      const attentionPercent = 100 - goodPercent;
+      const bounds = city.bounds.join(',');
+      const center = city.center.join(',');
+      const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bounds}&layer=mapnik&marker=${center}`;
+      const fullMapUrl = `https://www.openstreetmap.org/?mlat=${city.center[0]}&mlon=${city.center[1]}#map=12/${city.center[0]}/${city.center[1]}`;
+
+      document.getElementById('cityMapFrame').src = mapUrl;
+      document.getElementById('cityMapOpenLink').href = fullMapUrl;
+      document.getElementById('cityMapOverlay').innerHTML = `
+        <div class="map-overlay-heading">${selectedCity} · Demo condition snapshot</div>
+        <div class="map-health-values">
+          <div class="map-health-value">
+            <strong>${goodPercent}%</strong>
+            <span>In good condition</span>
+          </div>
+          <div class="map-health-value needs-attention">
+            <strong>${attentionPercent}%</strong>
+            <span>Needs attention</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('cityMapSummary').innerHTML = `
+        <div class="map-summary-grid">
+          <div class="map-summary-card"><span class="detail-label">Sample assets tracked</span><strong>${total}</strong></div>
+          <div class="map-summary-card"><span class="detail-label">In good condition</span><strong>${city.good} (${goodPercent}%)</strong></div>
+          <div class="map-summary-card"><span class="detail-label">Needs attention</span><strong>${city.needsAttention} (${attentionPercent}%)</strong></div>
+        </div>
+      `;
+    }
+
+    function initializeCityMap() {
+      const cityOptions = Object.keys(CITY_HEALTH_DATA)
+        .map((city) => `<option value="${city}">${city}</option>`)
+        .join('');
+      const mapSelect = document.getElementById('cityMapSelect');
+      const reportSelect = document.getElementById('issueCity');
+      mapSelect.innerHTML = cityOptions;
+      reportSelect.innerHTML = cityOptions;
+      mapSelect.value = selectedCity;
+      reportSelect.value = selectedCity;
+
+      mapSelect.addEventListener('change', () => {
+        selectedCity = mapSelect.value;
+        reportSelect.value = selectedCity;
+        renderCityMap();
+      });
+      reportSelect.addEventListener('change', () => {
+        selectedCity = reportSelect.value;
+        mapSelect.value = selectedCity;
+        renderCityMap();
+      });
+      renderCityMap();
+    }
+
+    function setCurrentUser(email) {
+      state.currentUser = email;
+      saveState(state);
+    }
+
+    function showAuth() {
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+    }
+
+    function showApp() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+    }
+
+    function showPage(targetId) {
+      currentPage = targetId;
+      document.querySelectorAll('.page').forEach((page) => {
+        page.classList.toggle('active', page.id === targetId);
+      });
+
+      const navButtons = document.querySelectorAll('.nav-item');
+      navButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.page === targetId);
+      });
+
+      if (targetId === 'landingPage') {
+        document.getElementById('pageTitle').textContent = 'Welcome';
+      } else {
+        const map = {
+          dashboardPage: 'Dashboard',
+          cityMapPage: 'City Infrastructure Map',
+          reportPage: 'Report Issue',
+          reportsPage: 'My Reports',
+          rewardsPage: 'Rewards',
+          leaderboardPage: 'Citizen Leaderboard',
+          profilePage: 'Profile',
+          allReportsPage: 'All Reports',
+          infrastructurePage: 'Infrastructure Records',
+          contractorsPage: 'Contractor Accountability',
+          warrantyPage: 'Warranty',
+          analyticsPage: 'Analytics',
+          assignedWorkPage: 'Assigned Work',
+          completedWorkPage: 'Completed Work'
+        };
+        document.getElementById('pageTitle').textContent = map[targetId] || 'Dashboard';
+      }
+
+      renderPageContent();
+    }
+
+    function logout() {
+      state.currentUser = null;
+      saveState(state);
+      selectedRole = 'Citizen';
+      document.querySelectorAll('.demo-role-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.role === selectedRole);
+      });
+      showAuth();
+      document.getElementById('emailInput').value = '';
+      document.getElementById('passwordInput').value = '';
+    }
+
+    function renderSidebar() {
+      const currentUser = getCurrentUser();
+      const role = currentUser ? currentUser.role : selectedRole;
+      const items = roleList[role] || roleList.Citizen;
+
+      const sidebar = document.getElementById('sidebar');
+      sidebar.innerHTML = `
+        <div class="brand">
+          <div class="brand-mark">C</div>
+          <div>
+            <div class="brand-text">CivicConnect</div>
+            <div class="brand-tagline">Report. Track. Resolve.</div>
+          </div>
+        </div>
+        <div class="nav-group">
+          ${items.map((item) => `
+            <button class="nav-item ${currentPage === item.id ? 'active' : ''}" type="button" data-page="${item.id}">
+              <span class="nav-icon">${item.icon}</span>
+              <span>${item.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      sidebar.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pageId = btn.dataset.page;
+          if (pageId === 'landingPage') {
+            logout();
+            return;
+          }
+          showPage(pageId);
+        });
+      });
+    }
+
+    function renderTopbar() {
+      const currentUser = getCurrentUser();
+      const user = currentUser || { name: 'Demo User', role: selectedRole };
+      document.getElementById('topUserName').textContent = user.name;
+      document.getElementById('topUserRole').textContent = user.role;
+      document.getElementById('topUserAvatar').textContent = user.name.charAt(0).toUpperCase();
+    }
+
+    function renderPageContent() {
+      const currentUser = getCurrentUser();
+      const role = currentUser ? currentUser.role : selectedRole;
+      renderTopbar();
+      renderSidebar();
+
+      if (!currentUser) {
+        if (currentPage === 'landingPage') {
+          renderLandingPage();
+        }
+        return;
+      }
+
+      if (role === 'Citizen') {
+        renderCitizenDashboard();
+        renderMyReports();
+        renderRewards();
+        renderLeaderboard();
+        renderProfile();
+      }
+
+      if (role === 'Government') {
+        renderGovernmentDashboard();
+        renderFilterOptions();
+        renderAllReportsTable();
+        renderInfrastructure();
+        renderContractors();
+        renderWarranty();
+        renderAnalytics();
+        renderLeaderboard();
+      }
+
+      if (role === 'Contractor') {
+        renderContractorDashboard();
+        renderAssignedWork();
+        renderCompletedWork();
+        renderProfile();
+      }
+
+      if (currentPage === 'landingPage') {
+        renderLandingPage();
+      }
+    }
+
+    function renderLandingPage() {
+      const totalReports = state.reports.length;
+      const resolvedReports = state.reports.filter((report) => report.status === 'Resolved').length;
+      document.getElementById('heroReportCount').textContent = totalReports;
+      document.getElementById('heroResolvedCount').textContent = resolvedReports;
+    }
+
+    function getStatusClass(status) {
+      return status.toLowerCase().replace(/\s+/g, '-');
+    }
+
+    function renderReportEvidence(report) {
+      return report.photo
+        ? `<button class="evidence-preview" type="button" data-report-modal="${report.id}" aria-label="View photo evidence for ${report.id}"><img class="evidence-thumbnail" src="${report.photo}" alt="Photo evidence for ${report.id}" /></button>`
+        : '<span class="evidence-missing">No photo</span>';
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function getUserPoints(email) {
+      const user = getUserByEmail(email);
+      return user ? user.points || 0 : 0;
+    }
+
+    function getRankByPoints(points) {
+      if (points >= 1000) return 'Civic Champion';
+      if (points >= 500) return 'Gold';
+      if (points >= 100) return 'Silver';
+      return 'Bronze';
+    }
+
+    function updateUserPoints(email, delta, reason, persist = true) {
+      const user = getUserByEmail(email);
+      if (!user) return;
+      user.points = Math.max(0, (user.points || 0) + delta);
+      user.pointsHistory = user.pointsHistory || [];
+      user.pointsHistory.push({ reason, amount: delta, date: new Date().toISOString() });
+      if (persist) saveState(state);
+    }
+
+    function addToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 2600);
+    }
+
+    function renderCitizenDashboard() {
+      const user = getCurrentUser();
+      const reportCount = state.reports.filter((report) => report.citizenEmail === user.email).length;
+      const pendingReports = state.reports.filter((report) => report.citizenEmail === user.email && ['Submitted', 'Verified', 'Assigned', 'In Progress', 'Completed'].includes(report.status)).length;
+      const resolvedReports = state.reports.filter((report) => report.citizenEmail === user.email && report.status === 'Resolved').length;
+
+      const stats = [
+        { label: 'Total Reports', value: reportCount, tone: 'primary', meta: 'My activity' },
+        { label: 'Pending', value: pendingReports, tone: 'warning', meta: 'Open and active' },
+        { label: 'Resolved', value: resolvedReports, tone: 'success', meta: 'Completed successfully' },
+        { label: 'Civic Points', value: user.points, tone: 'primary', meta: 'Current points' }
+      ];
+
+      const rows = state.reports.filter((report) => report.citizenEmail === user.email).slice(0, 5);
+
+      document.getElementById('dashboardContent').innerHTML = `
+        <div class="section-header">
+          <h3>Citizen Dashboard</h3>
+          <button type="button" class="primary-btn" id="reportNewIssueBtn">+ Report New Issue</button>
+        </div>
+        <div class="cards-grid">
+          ${stats.map((item) => `
+            <div class="stat-card ${item.tone === 'warning' ? 'warning' : item.tone === 'success' ? 'success' : ''}">
+              <div class="stat-label">${item.label}</div>
+              <div class="stat-value">${item.value}</div>
+              <div class="stat-meta">${item.meta}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="panel">
+          <div class="section-header">
+            <h3>Recent Reports</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Issue</th>
+                  <th>City</th>
+                  <th>Location</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((report) => `
+                  <tr>
+                    <td>${report.id}</td>
+                    <td>${report.category}</td>
+                    <td>${report.city || 'Pune'}</td>
+                    <td>${report.location}</td>
+                    <td><span class="status-badge badge-${report.severity.toLowerCase()}">${report.severity}</span></td>
+                    <td><span class="status-badge badge-${getStatusClass(report.status)}">${report.status}</span></td>
+                    <td><button class="table-btn" type="button" data-report-modal="${report.id}">View</button></td>
+                  </tr>
+                `).join('') : `<tr><td colspan="7"><div class="empty-state">No reports submitted yet.</div></td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('reportNewIssueBtn').addEventListener('click', () => showPage('reportPage'));
+      document.querySelectorAll('[data-report-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openReportModal(btn.dataset.reportModal));
+      });
+    }
+
+    function renderMyReports() {
+      const user = getCurrentUser();
+      const reports = state.reports.filter((report) => report.citizenEmail === user.email);
+      const content = document.getElementById('myReportsContent');
+
+      if (!reports.length) {
+        content.innerHTML = '<div class="empty-state">No reports found for this citizen.</div>';
+        return;
+      }
+
+      content.innerHTML = `
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Issue</th>
+                <th>City</th>
+                <th>Location</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Updated</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reports.map((report) => `
+                <tr>
+                  <td>${report.id}</td>
+                  <td>${report.category}</td>
+                  <td>${report.city || 'Pune'}</td>
+                  <td>${report.location}</td>
+                  <td><span class="status-badge badge-${report.severity.toLowerCase()}">${report.severity}</span></td>
+                  <td><span class="status-badge badge-${getStatusClass(report.status)}">${report.status}</span></td>
+                  <td>${new Date(report.updatedAt).toLocaleDateString()}</td>
+                  <td><button class="table-btn" type="button" data-report-modal="${report.id}">View</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      content.querySelectorAll('[data-report-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openReportModal(btn.dataset.reportModal));
+      });
+    }
+
+    function renderRewards() {
+      const currentUser = getCurrentUser();
+      const rewards = state.rewards;
+      document.getElementById('rewardPointsDisplay').textContent = currentUser.points;
+      document.getElementById('rewardRankDisplay').textContent = getRankByPoints(currentUser.points);
+
+      const rewardsGrid = document.getElementById('rewardsGrid');
+      rewardsGrid.innerHTML = rewards.map((reward) => `
+        <div class="reward-card">
+          <div class="points-pill">${reward.requiredPoints} points</div>
+          <h4>${reward.name}</h4>
+          <small>${reward.description}</small>
+          <button class="primary-btn" type="button" data-redeem="${reward.id}" ${currentUser.points < reward.requiredPoints ? 'disabled' : ''} style="opacity: ${currentUser.points < reward.requiredPoints ? 0.5 : 1};">
+            Redeem
+          </button>
+        </div>
+      `).join('');
+
+      rewardsGrid.querySelectorAll('[data-redeem]').forEach((btn) => {
+        btn.addEventListener('click', () => redeemReward(btn.dataset.redeem));
+      });
+    }
+
+    function redeemReward(rewardId) {
+      const currentUser = getCurrentUser();
+      const reward = state.rewards.find((item) => item.id === rewardId);
+      if (!reward) return;
+
+      if (currentUser.points < reward.requiredPoints) {
+        addToast('Not enough points to redeem this reward.');
+        return;
+      }
+
+      currentUser.points -= reward.requiredPoints;
+      currentUser.redeemedRewards = currentUser.redeemedRewards || [];
+      currentUser.redeemedRewards.push(reward.name);
+      saveState(state);
+      renderRewards();
+      renderProfile();
+      addToast(`Reward redeemed: ${reward.name}`);
+    }
+
+    function renderProfile() {
+      const user = getCurrentUser();
+      const userReports = state.reports.filter((report) => report.citizenEmail === user.email).length;
+      const resolved = state.reports.filter((report) => report.citizenEmail === user.email && report.status === 'Resolved').length;
+      const redeemedRewards = user.redeemedRewards || [];
+      const recentHistory = (user.pointsHistory || []).slice(-5).reverse();
+      const monthlyRewards = (state.monthlyAwards || []).filter((award) => award.citizenEmail === user.email).slice(-5).reverse();
+
+      document.getElementById('profileContent').innerHTML = `
+        <div class="report-detail-grid">
+          <div class="detail-card">
+            <div class="detail-label">Name</div>
+            <div class="detail-value">${user.name}</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Role</div>
+            <div class="detail-value">${user.role}</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">City</div>
+            <div class="detail-value">${user.city}</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Points</div>
+            <div class="detail-value">${user.points}</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Reports Submitted</div>
+            <div class="detail-value">${userReports}</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-label">Resolved</div>
+            <div class="detail-value">${resolved}</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <h4 style="margin-bottom: 12px;">Point History</h4>
+          <div style="display: grid; gap: 10px;">
+            ${recentHistory.length ? recentHistory.map((item) => `
+              <div class="detail-card" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div>
+                  <div class="detail-label">${item.reason}</div>
+                  <div class="detail-value">${new Date(item.date).toLocaleDateString()}</div>
+                </div>
+                <div style="font-weight:800; color: ${item.amount >= 0 ? '#166534' : '#b91c1c'};">${item.amount >= 0 ? '+' : ''}${item.amount}</div>
+              </div>
+            `).join('') : '<div class="empty-state">No point history yet.</div>'}
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <h4 style="margin-bottom: 12px;">Redeemed Rewards</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            ${redeemedRewards.length ? redeemedRewards.map((item) => `
+              <span class="status-badge badge-verified">${item}</span>
+            `).join('') : '<div class="empty-state" style="width:100%;">No rewards redeemed yet.</div>'}
+          </div>
+        </div>
+
+        ${user.role === 'Citizen' ? `
+          <div class="profile-awards">
+            <h4>Monthly government rewards</h4>
+            ${monthlyRewards.length ? monthlyRewards.map((award) => `
+              <div class="detail-card award-history-item">
+                <div>
+                  <div class="detail-label">${new Date(`${award.month}-01T00:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</div>
+                  <div class="detail-value">${award.reward}</div>
+                </div>
+                <span class="status-badge badge-verified">Awarded</span>
+              </div>
+            `).join('') : '<div class="empty-state">No monthly awards yet. Keep contributing to your community!</div>'}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function getMonthKey(date = new Date()) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getEntryMonthKey(date) {
+      const value = String(date || '');
+      const match = value.match(/^(\d{4})[-/:](\d{2})/);
+      if (match && value.includes('T')) {
+        const parsedDate = new Date(value);
+        if (Number.isNaN(parsedDate.getTime())) return '';
+        return getMonthKey(parsedDate);
+      }
+      return match ? `${match[1]}-${match[2]}` : '';
+    }
+
+    function getMonthlyLeaderboard(monthKey) {
+      return state.users
+        .filter((user) => user.role === 'Citizen')
+        .map((user) => {
+          const points = (user.pointsHistory || []).reduce((total, entry) => {
+            const amount = Number(entry.amount);
+            return getEntryMonthKey(entry.date) === monthKey && Number.isFinite(amount) && amount > 0
+              ? total + amount
+              : total;
+          }, 0);
+          const reports = state.reports.filter((report) =>
+            report.citizenEmail === user.email && getEntryMonthKey(report.createdAt) === monthKey
+          ).length;
+          return { email: user.email, name: user.name, points, reports };
+        })
+        .sort((first, second) => second.points - first.points || first.name.localeCompare(second.name));
+    }
+
+    function renderLeaderboard() {
+      const content = document.getElementById('leaderboardContent');
+      const user = getCurrentUser();
+      const monthKey = getMonthKey();
+      const monthLabel = new Date(`${monthKey}-01T00:00:00`).toLocaleDateString(undefined, {
+        month: 'long',
+        year: 'numeric'
+      });
+      const entries = getMonthlyLeaderboard(monthKey);
+      let previousPoints = null;
+      let currentRank = 0;
+      entries.forEach((entry, index) => {
+        if (entry.points !== previousPoints) currentRank = index + 1;
+        entry.rank = currentRank;
+        previousPoints = entry.points;
+      });
+
+      const awards = (state.monthlyAwards || []).filter((award) => award.month === monthKey);
+      const isGovernment = user.role === 'Government';
+      const leaders = entries.length && entries[0].points > 0
+        ? entries.filter((entry) => entry.points === entries[0].points)
+        : [];
+      const awardAction = isGovernment && leaders.length && !awards.length
+        ? '<button class="primary-btn" id="issueMonthlyRewardBtn" type="button">Issue monthly reward</button>'
+        : '';
+      const awardNotice = awards.length
+        ? `<div class="monthly-award-banner"><strong>${monthLabel} reward issued</strong><span>${awards.map((award) => {
+            const recipient = getUserByEmail(award.citizenEmail);
+            return `${recipient ? recipient.name : award.citizenEmail} — ${award.reward}`;
+          }).join(' · ')}</span></div>`
+        : isGovernment
+          ? '<p class="field-hint">At month-end, issue the Civic Champion reward to this month’s highest-scoring citizen(s). Ties share the award.</p>'
+          : '<p class="field-hint">The government recognizes the highest-scoring citizen(s) with a monthly reward.</p>';
+
+      content.innerHTML = `
+        <div class="panel">
+          <div class="section-header leaderboard-header">
+            <div>
+              <h3>${monthLabel}</h3>
+              <p class="field-hint">Rankings use civic points earned this month. Reports earn points for useful details, photos, and accurate locations.</p>
+            </div>
+            ${awardAction}
+          </div>
+          ${awardNotice}
+          <div class="table-scroll">
+            <table class="leaderboard-table">
+              <thead>
+                <tr><th>Rank</th><th>Citizen</th><th>Reports this month</th><th>Points earned</th></tr>
+              </thead>
+              <tbody>
+                ${entries.map((entry) => `
+                  <tr class="${entry.email === user.email ? 'leaderboard-self' : ''}">
+                    <td><span class="rank-badge">${entry.rank === 1 ? '🥇 #1' : `#${entry.rank}`}</span></td>
+                    <td>${entry.name}${entry.email === user.email ? ' <span class="leaderboard-you">You</span>' : ''}</td>
+                    <td>${entry.reports}</td>
+                    <td><strong>${entry.points}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        ${isGovernment && !awards.length && !leaders.length
+          ? '<div class="empty-state">No citizen points have been earned this month yet. The reward action will appear when there is a monthly leader.</div>'
+          : ''}
+      `;
+
+      const awardButton = document.getElementById('issueMonthlyRewardBtn');
+      if (awardButton) awardButton.addEventListener('click', issueMonthlyReward);
+    }
+
+    function issueMonthlyReward() {
+      const monthKey = getMonthKey();
+      if ((state.monthlyAwards || []).some((award) => award.month === monthKey)) {
+        addToast('This month’s government reward has already been issued.');
+        return;
+      }
+
+      const entries = getMonthlyLeaderboard(monthKey);
+      const topScore = entries.length ? entries[0].points : 0;
+      if (topScore <= 0) {
+        addToast('There are no monthly points to reward yet.');
+        return;
+      }
+
+      const winners = entries.filter((entry) => entry.points === topScore);
+      const existingAwardCount = state.monthlyAwards.length;
+      winners.forEach((winner) => {
+        state.monthlyAwards.push({
+          month: monthKey,
+          citizenEmail: winner.email,
+          reward: 'Civic Champion of the Month',
+          points: winner.points,
+          awardedAt: new Date().toISOString(),
+          awardedBy: getCurrentUser().email
+        });
+      });
+
+      try {
+        saveState(state);
+      } catch (error) {
+        state.monthlyAwards.splice(existingAwardCount);
+        console.error('Unable to save the monthly government rewards.', error);
+        addToast('Could not save the monthly rewards. Check browser storage and try again.');
+        return;
+      }
+
+      renderPageContent();
+      addToast(`Monthly Civic Champion reward issued to ${winners.length} citizen${winners.length === 1 ? '' : 's'}.`);
+    }
+
+    function renderGovernmentDashboard() {
+      const totalReports = state.reports.length;
+      const pendingVerification = state.reports.filter((report) => report.status === 'Submitted').length;
+      const verifiedReports = state.reports.filter((report) => report.status === 'Verified').length;
+      const inProgress = state.reports.filter((report) => report.status === 'In Progress').length;
+      const completed = state.reports.filter((report) => report.status === 'Completed').length;
+      const resolved = state.reports.filter((report) => report.status === 'Resolved').length;
+      const warrantyCases = state.reports.filter((report) => report.warrantyStatus === 'EXPIRED').length;
+
+      const categoryData = [
+        { name: 'Road Damage', value: 35 },
+        { name: 'Streetlights', value: 25 },
+        { name: 'Drainage', value: 15 },
+        { name: 'Garbage', value: 10 },
+        { name: 'Parks', value: 8 },
+        { name: 'Other', value: 7 }
+      ];
+
+      document.getElementById('dashboardContent').innerHTML = `
+        <div class="section-header">
+          <h3>Government Dashboard</h3>
+          <button type="button" class="danger-btn" id="resetDemoDataBtn">Reset Demo Data</button>
+        </div>
+        <div class="cards-grid">
+          <div class="stat-card"><div class="stat-label">Total Reports</div><div class="stat-value">${totalReports}</div><div class="stat-meta">All issues</div></div>
+          <div class="stat-card warning"><div class="stat-label">Pending Verification</div><div class="stat-value">${pendingVerification}</div><div class="stat-meta">Awaiting review</div></div>
+          <div class="stat-card success"><div class="stat-label">Verified Reports</div><div class="stat-value">${verifiedReports}</div><div class="stat-meta">Approved by admin</div></div>
+          <div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-value">${inProgress}</div><div class="stat-meta">Active repairs</div></div>
+          <div class="stat-card success"><div class="stat-label">Completed</div><div class="stat-value">${completed}</div><div class="stat-meta">Repair complete</div></div>
+          <div class="stat-card"><div class="stat-label">Resolved</div><div class="stat-value">${resolved}</div><div class="stat-meta">Closed cases</div></div>
+          <div class="stat-card danger"><div class="stat-label">Warranty Cases</div><div class="stat-value">${warrantyCases}</div><div class="stat-meta">Need review</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-header">
+            <h3>Issue Distribution</h3>
+          </div>
+          ${categoryData.map((item) => `
+            <div style="margin-bottom: 12px;">
+              <div style="display:flex; justify-content:space-between; font-weight:600; margin-bottom:6px;">
+                <span>${item.name}</span>
+                <span>${item.value}%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: ${item.value}%;"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const resetButton = document.getElementById('resetDemoDataBtn');
+      if (resetButton) {
+        resetButton.addEventListener('click', resetDemoData);
+      }
+    }
+
+    function renderFilterOptions() {
+      const contractorNames = [...new Set(state.reports.map((r) => r.contractor).filter(Boolean))];
+      const filterSelect = document.getElementById('filterContractor');
+      filterSelect.innerHTML = `<option value="">All Contractors</option>${contractorNames.map((name) => `<option value="${name}">${name}</option>`).join('')}`;
+      const assignSelect = document.getElementById('assignContractorSelect');
+      assignSelect.innerHTML = state.contractors.map((contractor) => `<option value="${contractor.name}">${contractor.name}</option>`).join('');
+    }
+
+    function renderAllReportsTable() {
+      const search = document.getElementById('reportSearchInput').value.trim().toLowerCase();
+      const category = document.getElementById('filterCategory').value;
+      const severity = document.getElementById('filterSeverity').value;
+      const status = document.getElementById('filterStatus').value;
+      const contractor = document.getElementById('filterContractor').value;
+
+      let reports = state.reports.filter((report) => {
+        const matchesCategory = !category || report.category === category;
+        const matchesSeverity = !severity || report.severity === severity;
+        const matchesStatus = !status || report.status === status;
+        const matchesContractor = !contractor || report.contractor === contractor;
+        const searchText = `${report.id} ${report.city || 'Pune'} ${report.location} ${report.description}`.toLowerCase();
+        const matchesSearch = !search || searchText.includes(search);
+        return matchesCategory && matchesSeverity && matchesStatus && matchesContractor && matchesSearch;
+      });
+
+      const table = document.getElementById('allReportsTable');
+      if (!reports.length) {
+        table.innerHTML = '<div class="empty-state">No matching reports found.</div>';
+        return;
+      }
+
+      table.innerHTML = `
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>City</th>
+                <th>Location</th>
+                <th>Photo evidence</th>
+                <th>Severity</th>
+                <th>Contractor</th>
+                <th>Warranty</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reports.map((report) => `
+                <tr>
+                  <td>${report.id}</td>
+                  <td>${report.category}</td>
+                  <td>${report.city || 'Pune'}</td>
+                  <td>${report.location}</td>
+                  <td>${renderReportEvidence(report)}</td>
+                  <td><span class="status-badge badge-${report.severity.toLowerCase()}">${report.severity}</span></td>
+                  <td>${report.contractor || 'Unassigned'}</td>
+                  <td><span class="status-badge badge-${report.warrantyStatus === 'ACTIVE' ? 'verified' : 'rejected'}">${report.warrantyStatus}</span></td>
+                  <td><span class="status-badge badge-${getStatusClass(report.status)}">${report.status}</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="table-btn" type="button" data-report-modal="${report.id}">View</button>
+                      <button class="table-btn success" type="button" data-verify="${report.id}">Verify</button>
+                      <button class="table-btn warn" type="button" data-assign="${report.id}">Assign</button>
+                      <button class="table-btn danger" type="button" data-reject="${report.id}">Reject</button>
+                      <button class="table-btn success" type="button" data-resolve="${report.id}">Resolve</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      table.querySelectorAll('[data-report-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openReportModal(btn.dataset.reportModal));
+      });
+      table.querySelectorAll('[data-verify]').forEach((btn) => {
+        btn.addEventListener('click', () => verifyReport(btn.dataset.verify));
+      });
+      table.querySelectorAll('[data-assign]').forEach((btn) => {
+        btn.addEventListener('click', () => openAssignModal(btn.dataset.assign));
+      });
+      table.querySelectorAll('[data-reject]').forEach((btn) => {
+        btn.addEventListener('click', () => rejectReport(btn.dataset.reject));
+      });
+      table.querySelectorAll('[data-resolve]').forEach((btn) => {
+        btn.addEventListener('click', () => resolveReport(btn.dataset.resolve));
+      });
+    }
+
+    function renderInfrastructure() {
+      const list = document.getElementById('infrastructureList');
+      const items = state.infrastructure;
+      list.innerHTML = `
+        <div class="cards-grid">
+          ${items.map((item) => `
+            <div class="feature-card">
+              <div class="feature-icon">🏛️</div>
+              <h4>${item.type}</h4>
+              <p><strong>Infrastructure ID:</strong> ${item.id}</p>
+              <p><strong>Location:</strong> ${item.location}</p>
+              <p><strong>Contractor:</strong> ${item.contractor}</p>
+              <p><strong>Warranty:</strong> ${item.warrantyYears} Years</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderContractors() {
+      const list = document.getElementById('contractorsList');
+      list.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Contractor</th>
+                <th>Total Projects</th>
+                <th>Active Projects</th>
+                <th>Open Issues</th>
+                <th>Warranty Issues</th>
+                <th>Completed</th>
+                <th>Overdue</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.contractors.map((contractor) => `
+                <tr>
+                  <td>${contractor.name}</td>
+                  <td>${contractor.totalProjects}</td>
+                  <td>${contractor.activeProjects}</td>
+                  <td>${contractor.openIssues}</td>
+                  <td>${contractor.warrantyCases}</td>
+                  <td>${contractor.completed}</td>
+                  <td>${contractor.overdue}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderWarranty() {
+      const list = document.getElementById('warrantyList');
+      const rows = state.reports.map((report) => {
+        const infra = state.infrastructure.find((item) => item.id === report.infrastructureId) || null;
+        const status = getWarrantyStatusForReport(report, infra);
+        return `
+          <div class="panel">
+            <div class="section-header">
+              <h3>${report.id} • ${report.category}</h3>
+              <span class="status-badge badge-${status.active ? 'verified' : 'rejected'}">${status.label}</span>
+            </div>
+            <div class="warranty-box ${status.active ? '' : 'expired'}">
+              ${status.message}
+            </div>
+            <div style="margin-top: 12px; color: var(--muted);">
+              Installation Date: ${infra ? new Date(infra.installationDate).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : 'Unknown'}<br />
+              Warranty: ${infra ? infra.warrantyYears + ' Years' : 'Unknown'}
+            </div>
+          </div>
+        `;
+      });
+
+      list.innerHTML = rows.join('');
+    }
+
+    function getWarrantyStatusForReport(report, infra) {
+      if (!infra) {
+        return { active: false, label: 'UNKNOWN', message: 'No infrastructure record found.' };
+      }
+
+      const installDate = new Date(infra.installationDate);
+      const endDate = new Date(installDate);
+      endDate.setFullYear(endDate.getFullYear() + infra.warrantyYears);
+      const active = new Date() <= endDate;
+      return {
+        active,
+        label: active ? 'ACTIVE' : 'EXPIRED',
+        message: active ? 'This issue may be eligible for warranty repair.' : 'Warranty period has expired.'
+      };
+    }
+
+    function renderAnalytics() {
+      const total = state.reports.length;
+      const categories = [...new Set(state.reports.map((report) => report.category))];
+      const stats = categories.map((category) => {
+        const count = state.reports.filter((report) => report.category === category).length;
+        return { category, count, percent: Math.round((count / total) * 100) };
+      });
+
+      document.getElementById('analyticsContent').innerHTML = `
+        <div class="cards-grid">
+          ${stats.map((item) => `
+            <div class="mini-card">
+              <div class="mini-header">
+                <h4>${item.category}</h4>
+                <span>${item.percent}%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${item.percent}%"></div></div>
+              <div style="margin-top: 10px; color: var(--muted);">${item.count} reports</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderContractorDashboard() {
+      const contractorName = getCurrentContractorName();
+      const assigned = state.reports.filter((report) => report.contractor === contractorName).length;
+      const inProgress = state.reports.filter((report) => report.contractor === contractorName && report.status === 'In Progress').length;
+      const completed = state.reports.filter((report) => report.contractor === contractorName && report.status === 'Completed').length;
+      const warranty = state.reports.filter((report) => report.contractor === contractorName && report.warrantyStatus === 'ACTIVE').length;
+      const overdue = state.reports.filter((report) => report.contractor === contractorName && ['Assigned', 'In Progress', 'Completed'].includes(report.status)).length;
+
+      document.getElementById('dashboardContent').innerHTML = `
+        <div class="section-header">
+          <h3>Contractor Dashboard</h3>
+        </div>
+        <div class="cards-grid">
+          <div class="stat-card"><div class="stat-label">Assigned Work</div><div class="stat-value">${assigned}</div><div class="stat-meta">Total for this contractor</div></div>
+          <div class="stat-card warning"><div class="stat-label">In Progress</div><div class="stat-value">${inProgress}</div><div class="stat-meta">Currently active</div></div>
+          <div class="stat-card success"><div class="stat-label">Completed</div><div class="stat-value">${completed}</div><div class="stat-meta">Closed tasks</div></div>
+          <div class="stat-card danger"><div class="stat-label">Warranty Jobs</div><div class="stat-value">${warranty}</div><div class="stat-meta">Review required</div></div>
+          <div class="stat-card"><div class="stat-label">Overdue</div><div class="stat-value">${overdue}</div><div class="stat-meta">Needs attention</div></div>
+        </div>
+      `;
+    }
+
+    function renderAssignedWork() {
+      const reports = state.reports.filter((report) => report.contractor === getCurrentContractorName());
+      document.getElementById('assignedWorkList').innerHTML = reports.length ? `
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Complaint</th>
+                <th>Issue</th>
+                <th>City</th>
+                <th>Location</th>
+                <th>Photo evidence</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reports.map((report) => `
+                <tr>
+                  <td>${report.id}</td>
+                  <td>${report.category}</td>
+                  <td>${report.city || 'Pune'}</td>
+                  <td>${report.location}</td>
+                  <td>${renderReportEvidence(report)}</td>
+                  <td><span class="status-badge badge-${getStatusClass(report.status)}">${report.status}</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="table-btn" type="button" data-report-modal="${report.id}">View</button>
+                      ${report.status === 'Assigned' ? `<button class="table-btn success" type="button" data-accept="${report.id}">Accept Work</button>` : ''}
+                      ${report.status === 'In Progress' ? `<button class="table-btn success" type="button" data-complete="${report.id}">Mark Completed</button>` : ''}
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<div class="empty-state">No assigned work yet.</div>';
+
+      const list = document.getElementById('assignedWorkList');
+      list.querySelectorAll('[data-accept]').forEach((btn) => {
+        btn.addEventListener('click', () => acceptWork(btn.dataset.accept));
+      });
+      list.querySelectorAll('[data-complete]').forEach((btn) => {
+        btn.addEventListener('click', () => openCompletionModal(btn.dataset.complete));
+      });
+      list.querySelectorAll('[data-report-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openReportModal(btn.dataset.reportModal));
+      });
+    }
+
+    function renderCompletedWork() {
+      const reports = state.reports.filter((report) => report.contractor === getCurrentContractorName() && ['Completed', 'Resolved'].includes(report.status));
+      const list = document.getElementById('completedWorkList');
+      list.innerHTML = reports.length ? `
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Complaint</th>
+                <th>Issue</th>
+                <th>City</th>
+                <th>Location</th>
+                <th>Reported photo</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reports.map((report) => `
+                <tr>
+                  <td>${report.id}</td>
+                  <td>${report.category}</td>
+                  <td>${report.city || 'Pune'}</td>
+                  <td>${report.location}</td>
+                  <td>${renderReportEvidence(report)}</td>
+                  <td><span class="status-badge badge-${getStatusClass(report.status)}">${report.status}</span></td>
+                  <td>${report.completionNotes || '—'}</td>
+                  <td>${report.completionPhoto ? `<img class="evidence-thumbnail" src="${report.completionPhoto}" alt="Completion photo for ${report.id}" />` : '<span class="evidence-missing">No photo</span>'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<div class="empty-state">No completed work yet.</div>';
+      list.querySelectorAll('[data-report-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openReportModal(btn.dataset.reportModal));
+      });
+    }
+
+    function openReportModal(reportId) {
+      const report = state.reports.find((item) => item.id === reportId);
+      if (!report) return;
+
+      const infra = state.infrastructure.find((item) => item.id === report.infrastructureId) || null;
+      const warranty = getWarrantyStatusForReport(report, infra);
+      const timeline = ['Submitted', 'Verified', 'Assigned', 'In Progress', 'Completed', 'Resolved'];
+      const statusIndex = timeline.indexOf(report.status);
+      const hasCoordinates = report.lat !== null && report.lat !== undefined &&
+        report.lng !== null && report.lng !== undefined &&
+        Number.isFinite(Number(report.lat)) && Number.isFinite(Number(report.lng));
+      const mapUrl = hasCoordinates
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${report.lat},${report.lng}`)}`
+        : '';
+
+      document.getElementById('reportModalBody').innerHTML = `
+        <div class="report-summary">
+          <div>
+            ${report.photo ? `<img class="report-detail-image" src="${report.photo}" alt="Issue photo" />` : `<div class="report-detail-image" style="display:flex; background:#f8fafc; align-items:center; justify-content:center; color:#6b7280;">No photo</div>`}
+          </div>
+          <div>
+            <div class="report-detail-grid">
+              <div class="detail-card"><div class="detail-label">Complaint ID</div><div class="detail-value">${report.id}</div></div>
+              <div class="detail-card"><div class="detail-label">Category</div><div class="detail-value">${report.category}</div></div>
+              <div class="detail-card"><div class="detail-label">City</div><div class="detail-value">${report.city || 'Pune'}</div></div>
+              <div class="detail-card"><div class="detail-label">Severity</div><div class="detail-value"><span class="status-badge badge-${report.severity.toLowerCase()}">${report.severity}</span></div></div>
+              <div class="detail-card"><div class="detail-label">Status</div><div class="detail-value"><span class="status-badge badge-${getStatusClass(report.status)}">${report.status}</span></div></div>
+              <div class="detail-card"><div class="detail-label">Location</div><div class="detail-value">${report.location}</div>${hasCoordinates ? `<a class="map-link" href="${mapUrl}" target="_blank" rel="noopener noreferrer">Open location in Google Maps ↗</a>` : ''}</div>
+              <div class="detail-card"><div class="detail-label">Contractor</div><div class="detail-value">${report.contractor || 'Unassigned'}</div></div>
+              <div class="detail-card"><div class="detail-label">Latitude</div><div class="detail-value">${hasCoordinates ? report.lat : '—'}</div></div>
+              <div class="detail-card"><div class="detail-label">Longitude</div><div class="detail-value">${hasCoordinates ? report.lng : '—'}</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warranty-box ${warranty.active ? '' : 'expired'}" style="margin-top: 18px;">
+          ${warranty.message}
+        </div>
+
+        <div style="margin-top: 18px;">
+          <h4 style="margin: 0 0 12px;">Description</h4>
+          <div class="detail-card">${report.description}</div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <h4 style="margin: 0 0 12px;">Timeline</h4>
+          <div class="progress-timeline">
+            ${timeline.map((step, index) => {
+              const done = index < statusIndex || report.status === 'Resolved';
+              const active = index === statusIndex;
+              return `
+                <div class="timeline-item ${done ? 'done' : ''} ${active ? 'active' : ''}">
+                  <span class="timeline-dot"></span>
+                  <span>${step}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        ${report.completionPhoto || (report.completionNotes && ['Completed', 'Resolved'].includes(report.status)) ? `
+          <div class="contractor-update">
+            <h4>Repair update from contractor</h4>
+            <p class="completion-update-notes">${report.completionNotes || 'The contractor marked this repair complete.'}</p>
+            ${report.completionPhoto
+              ? `<img class="completion-update-photo" src="${report.completionPhoto}" alt="After-repair photo for ${report.id}" />`
+              : '<p class="completion-empty-photo">No after-repair photo is available for this older demo report.</p>'}
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('reportModal').classList.remove('hidden');
+      document.getElementById('reportModal').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+      document.getElementById(modalId).setAttribute('aria-hidden', 'true');
+    }
+
+    function verifyReport(reportId) {
+      const report = state.reports.find((item) => item.id === reportId);
+      if (!report) return;
+      report.status = 'Verified';
+      report.updatedAt = new Date().toISOString();
+      saveState(state);
+      renderPageContent();
+      addToast(`Report ${report.id} has been verified.`);
+    }
+
+    function rejectReport(reportId) {
+      const report = state.reports.find((item) => item.id === reportId);
+      if (!report) return;
+      report.status = 'Rejected';
+      report.updatedAt = new Date().toISOString();
+      saveState(state);
+      renderPageContent();
+      addToast(`Report ${report.id} has been rejected.`);
+    }
+
+    function resolveReport(reportId) {
+      const report = state.reports.find((item) => item.id === reportId);
+      if (!report) return;
+      report.status = 'Resolved';
+      report.updatedAt = new Date().toISOString();
+      saveState(state);
+      renderPageContent();
+      const citizen = getUserByEmail(report.citizenEmail);
+      if (citizen) {
+        updateUserPoints(citizen.email, 10, 'Issue resolved');
+        addToast(`Citizen earned 10 Civic Points for resolved issue.`);
+      }
+      addToast(`Report ${report.id} has been marked as resolved.`);
+    }
+
+    function acceptWork(reportId) {
+      const report = state.reports.find((item) => item.id === reportId);
+      if (!report) return;
+      report.status = 'In Progress';
+      report.updatedAt = new Date().toISOString();
+      saveState(state);
+      renderPageContent();
+      addToast(`Work accepted for ${report.id}. Status updated to In Progress.`);
+    }
+
+    function openAssignModal(reportId) {
+      currentReportIdForAssignment = reportId;
+      document.getElementById('assignContractorSelect').value = state.contractors[0].name;
+      document.getElementById('assignModal').classList.remove('hidden');
+    }
+
+    function confirmAssignContractor() {
+      if (!currentReportIdForAssignment) return;
+      const selectedContractor = document.getElementById('assignContractorSelect').value;
+      const report = state.reports.find((item) => item.id === currentReportIdForAssignment);
+      if (!report) return;
+      report.contractor = selectedContractor;
+      report.status = 'Assigned';
+      report.updatedAt = new Date().toISOString();
+      saveState(state);
+      closeModal('assignModal');
+      renderPageContent();
+      addToast(`Contractor ${selectedContractor} assigned to ${report.id}.`);
+      currentReportIdForAssignment = null;
+    }
+
+    function openCompletionModal(reportId) {
+      currentReportIdForCompletion = reportId;
+      document.getElementById('completionNotes').value = '';
+      document.getElementById('completionPhotoPreviewBox').style.display = 'none';
+      document.getElementById('completionPhoto').value = '';
+      document.getElementById('completionPhotoPreview').removeAttribute('src');
+      document.getElementById('completionModal').classList.remove('hidden');
+    }
+
+    function confirmCompleteWork() {
+      if (!currentReportIdForCompletion) return;
+      const report = state.reports.find((item) => item.id === currentReportIdForCompletion);
+      if (!report) return;
+
+      const completionPhoto = document.getElementById('completionPhotoPreview').getAttribute('src') || '';
+      if (!completionPhoto.startsWith('data:image/')) {
+        addToast('Upload an after-repair photo before submitting the work update.');
+        return;
+      }
+
+      const notes = document.getElementById('completionNotes').value.trim() || 'Work completed.';
+      report.completionPhoto = completionPhoto;
+      report.status = 'Completed';
+      report.completionNotes = notes;
+      report.updatedAt = new Date().toISOString();
+      saveState(state);
+      closeModal('completionModal');
+      renderPageContent();
+      addToast(`Work completed for ${report.id}. Government verification pending.`);
+      currentReportIdForCompletion = null;
+    }
+
+    function handleIssueFormSubmit(event) {
+      event.preventDefault();
+      const category = document.getElementById('issueCategory').value;
+      const city = document.getElementById('issueCity').value;
+      const description = document.getElementById('issueDescription').value.trim();
+      const severity = document.getElementById('issueSeverity').value;
+      const location = document.getElementById('issueLocation').value.trim() || 'Unknown location';
+      const latitudeValue = document.getElementById('latitudeInput').value.trim();
+      const longitudeValue = document.getElementById('longitudeInput').value.trim();
+      const lat = latitudeValue ? Number(latitudeValue) : null;
+      const lng = longitudeValue ? Number(longitudeValue) : null;
+      const photoPreview = document.getElementById('photoPreview');
+      const photo = photoPreview.classList.contains('hidden') ? '' : photoPreview.getAttribute('src') || '';
+
+      if (!description) {
+        addToast('Please enter a description before submitting the report.');
+        return;
+      }
+
+      const existingCodes = state.reports.map((report) => Number(report.id.replace(/\D/g, '')));
+      const nextId = Math.max(1000, ...existingCodes) + 1;
+      const complaintId = `CC-${nextId}`;
+
+      const report = {
+        id: complaintId,
+        category,
+        description,
+        severity,
+        city,
+        status: 'Submitted',
+        contractor: '',
+        location,
+        lat,
+        lng,
+        photo,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        citizenEmail: getCurrentUser().email,
+        warrantyStatus: 'ACTIVE',
+        infrastructureId: 'AUTO-' + nextId,
+        notes: 'Submitted and pending verification.',
+        completionPhoto: '',
+        completionNotes: ''
+      };
+
+      state.reports.unshift(report);
+      const citizen = getCurrentUser();
+      const originalPoints = citizen.points;
+      const originalHistoryLength = (citizen.pointsHistory || []).length;
+      updateUserPoints(citizen.email, 20, 'Valid report', false);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) updateUserPoints(citizen.email, 5, 'Accurate location', false);
+      if (photo) updateUserPoints(citizen.email, 5, 'Useful photo', false);
+      try {
+        saveState(state);
+      } catch (error) {
+        state.reports.shift();
+        citizen.points = originalPoints;
+        citizen.pointsHistory.splice(originalHistoryLength);
+        console.error('Unable to save the report to browser storage.', error);
+        addToast('Could not save this report. Browser storage may be full; try a smaller photo.');
+        return;
+      }
+
+      document.getElementById('issueForm').reset();
+      document.getElementById('photoPreview').classList.add('hidden');
+      document.getElementById('photoPreview').removeAttribute('src');
+      document.getElementById('photoPlaceholder').style.display = 'block';
+      document.getElementById('issuePhoto').value = '';
+      document.getElementById('issueCity').value = selectedCity;
+      document.getElementById('issueLocation').value = '';
+      document.getElementById('latitudeInput').value = '';
+      document.getElementById('longitudeInput').value = '';
+
+      renderPageContent();
+      addToast(`Report Submitted Successfully! Complaint ID: ${complaintId}`);
+      addToast('+20 Civic Points');
+      showPage('reportsPage');
+    }
+
+    function handleLocationCapture() {
+      if (!navigator.geolocation) {
+        addToast('Geolocation is not supported by this browser. Please enter coordinates manually.');
+        return;
+      }
+      if (window.isSecureContext === false) {
+        addToast('Location access requires a secure page (HTTPS or localhost).');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          document.getElementById('latitudeInput').value = position.coords.latitude.toFixed(6);
+          document.getElementById('longitudeInput').value = position.coords.longitude.toFixed(6);
+          addToast('Location captured successfully.');
+        },
+        (error) => {
+          const messages = {
+            1: 'Location permission was denied. Allow it in your browser settings or enter coordinates manually.',
+            2: 'Your location is unavailable right now. Please try again or enter coordinates manually.',
+            3: 'Location lookup timed out. Please try again or enter coordinates manually.'
+          };
+          addToast(messages[error.code] || 'Unable to retrieve your location. Please enter coordinates manually.');
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        image.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          const scale = Math.min(1, 1600 / image.width, 1200 / image.height);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const context = canvas.getContext('2d');
+          if (!context) {
+            reject(new Error('Image processing is unavailable in this browser.'));
+            return;
+          }
+
+          context.fillStyle = '#ffffff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              reject(new Error('The selected image could not be processed.'));
+              return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+              if (typeof reader.result === 'string') resolve(reader.result);
+              else reject(new Error('The selected image could not be read.'));
+            };
+            reader.onerror = () => reject(reader.error || new Error('The selected image could not be read.'));
+            reader.readAsDataURL(blob);
+          }, 'image/jpeg', 0.8);
+        };
+
+        image.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('The selected file is not a readable image.'));
+        };
+        image.src = objectUrl;
+      });
+    }
+
+    function handlePhotoUpload(inputId, previewId, placeholderId, target = 'report') {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      const placeholder = document.getElementById(placeholderId);
+
+      function clearSelectedPhoto() {
+        input.value = '';
+        preview.removeAttribute('src');
+        if (target === 'completion') {
+          document.getElementById('completionPhotoPreviewBox').style.display = 'none';
+        } else {
+          preview.classList.add('hidden');
+          placeholder.style.display = 'block';
+        }
+      }
+
+      input.addEventListener('change', async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          clearSelectedPhoto();
+          addToast('Please choose an image file.');
+          return;
+        }
+        if (file.size > 12 * 1024 * 1024) {
+          clearSelectedPhoto();
+          addToast('Choose an image smaller than 12 MB.');
+          return;
+        }
+
+        try {
+          const result = await compressImageFile(file);
+          preview.src = result;
+          preview.classList.remove('hidden');
+          if (placeholder) placeholder.style.display = 'none';
+
+          if (target === 'completion') {
+            document.getElementById('completionPhotoPreviewBox').style.display = 'block';
+            document.getElementById('completionPhotoPreview').src = result;
+          }
+        } catch (error) {
+          clearSelectedPhoto();
+          console.error('Unable to process the selected photo.', error);
+          addToast(error.message || 'Unable to process the selected photo.');
+        }
+      });
+    }
+
+    function resetDemoData() {
+      const resetState = createDefaultState();
+      Object.assign(state, resetState);
+      saveState(state);
+      renderPageContent();
+      addToast('Demo data has been reset successfully.');
+    }
+
+    function registerEvents() {
+      document.getElementById('loginForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const password = document.getElementById('passwordInput').value.trim();
+        const user = (state.users || []).find((entry) => entry.email.toLowerCase() === email.toLowerCase() && entry.password === password);
+
+        if (!user) {
+          addToast('Invalid email or password. Please use the demo credentials.');
+          return;
+        }
+
+        setCurrentUser(user.email);
+        selectedRole = user.role;
+        document.querySelectorAll('.demo-role-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.role === selectedRole);
+        });
+        showApp();
+        showPage('dashboardPage');
+        renderPageContent();
+      });
+
+      document.querySelectorAll('.demo-role-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedRole = btn.dataset.role;
+          document.querySelectorAll('.demo-role-btn').forEach((roleBtn) => {
+            roleBtn.classList.toggle('active', roleBtn.dataset.role === selectedRole);
+          });
+
+          const account = {
+            Citizen: 'citizen@demo.com',
+            Government: 'admin@demo.com',
+            Contractor: 'contractor@demo.com'
+          }[selectedRole];
+
+          setCurrentUser(account);
+          showApp();
+          showPage('dashboardPage');
+          renderPageContent();
+        });
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+      document.getElementById('startDemoBtn').addEventListener('click', () => {
+        const account = getCurrentUser() || getUserByEmail('citizen@demo.com');
+        if (account) {
+          setCurrentUser(account.email);
+          showApp();
+          showPage('reportPage');
+          renderPageContent();
+        }
+      });
+      document.getElementById('viewDemoRoleBtn').addEventListener('click', () => {
+        const currentUser = getCurrentUser();
+        if (currentUser) {
+          showPage('dashboardPage');
+        }
+      });
+
+      document.getElementById('issueForm').addEventListener('submit', handleIssueFormSubmit);
+      document.getElementById('useLocationBtn').addEventListener('click', handleLocationCapture);
+
+      handlePhotoUpload('issuePhoto', 'photoPreview', 'photoPlaceholder');
+      handlePhotoUpload('completionPhoto', 'completionPhotoPreview', 'completionPhotoPreviewBox', 'completion');
+
+      document.getElementById('reportSearchInput').addEventListener('input', renderAllReportsTable);
+      document.getElementById('filterCategory').addEventListener('change', renderAllReportsTable);
+      document.getElementById('filterSeverity').addEventListener('change', renderAllReportsTable);
+      document.getElementById('filterStatus').addEventListener('change', renderAllReportsTable);
+      document.getElementById('filterContractor').addEventListener('change', renderAllReportsTable);
+
+      document.getElementById('confirmAssignBtn').addEventListener('click', confirmAssignContractor);
+      document.getElementById('confirmCompleteBtn').addEventListener('click', confirmCompleteWork);
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+    }
+
+    function init() {
+      renderSidebar();
+      renderTopbar();
+      renderPageContent();
+      registerEvents();
+      initializeCityMap();
+      showAuth();
+    }
+
+    init();
+  </script>
+</body>
+</html>
